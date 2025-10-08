@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arakaki35's Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sanitize.css/13.0.0/sanitize.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <style>
+        :root {
+            --primary-color: #637df1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #ec4899;
+            --dark-bg: #1e293b;
+            --light-bg: #f8fafc;
+            --text-dark: #334155;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+        }
+        
+        a {
+           color: rgb(255, 191, 131);
+           margin-right: 1em;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: white;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: none;
+        }
+
+        .container > h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary-color);
+            position: relative;
+        }
+
+        .container > h1::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* Profile Section */
+        .profile {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .img {
+            flex: 0 0 250px;
+            text-align: center;
+        }
+
+        .img img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 16px;
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .img img:hover {
+            transform: scale(1.05);
+        }
+
+        .text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .text p {
+            margin-bottom: 0;
+            line-height: 1.9;
+            color: var(--text-dark);
+        }
+
+        /* Skills Section */
+        .coding, .tools, .certification {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .coding h3, .tools h3, .certification h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .coding h4 {
+            color: var(--secondary-color);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Works Section */
+        /* .works{
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        } */
+
+        .works .done {
+            margin: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .works .done p{
+            font-size: 1rem;
+            font-weight: 400;
+        }        
+
+        .works .done:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .works .done:last-child {
+            background: linear-gradient(135deg, var(--text-light) 0%, var(--text-dark) 100%);
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer h1 {
+            color: white;
+            font-size: 2rem;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 2rem 1rem;
+                padding: 1.5rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .container > h1 {
+                font-size: 1.6rem;
+            }
+
+            .profile {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .img {
+                flex: 0 0 auto;
+            }
+
+            .text {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.2rem;
+            }
+
+            .container > h1 {
+                font-size: 1.4rem;
+            }
+
+            .works .done h3 {
+                font-size: 1rem;
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Arakaki35's Portfolio</h1>
+    </header>
+    
+    <div class="container">
+        <h1>Profile</h1>
+        <div class="profile">
+            <div class="img">
+                <img src="portfolioIcon.png" alt="Profile Image">
+            </div>  
+            <div class="text">
+                <p><strong>所在地:</strong> 沖縄県</p>
+                <br>
+                <p>1989年 沖縄県生まれ<br>
+                主な職歴は<br>
+                ・製造業（機械オペレーター/品質保証）：6年<br>
+                ・カスタマーサポート（メールサポート）：6年<br>
+                ・データベース運用支援：1年<br>
+                職場で業務改善のためにGoogleAppScriptを学んだことで、エンジニアに興味を持つ。<br>
+                <br>
+                現在はWebアプリ開発者を目指し、職業訓練校にてJavaを学ぶ。<br>
+                また、個人ではJavaScriptを起点にNode.jsやReactを勉強中。<br>
+                <br>
+                学生の頃よりドラムやピアノなどの楽器演奏を趣味としているが、<br>
+                最近あまり触れていないことが目下の悩み。<br>
+                万年ダイエッターでもある。
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h1>Skills</h1>
+        <div class="coding">
+            <h3>コーディング</h3>
+            <h4>基礎学習済み</h4>
+            <ul>
+                <li>Linux</li>
+                <li>JavaScript</li>
+                <li>HTML/CSS (Bootstrap)</li>
+                <li>SQL (Oracle/MariaDB/PostgreSQL)</li>
+            </ul>
+            <h4>学習中</h4>
+            <ul>
+                <li>Java</li>
+                <li>Node.js/React</li>
+            </ul>
+            <h4>今後勉強したい言語</h4>
+            <ul>
+                <li>Python</li>
+                <li>PHP</li>
+            </ul>
+
+        </div>
+        <div class="tools">
+            <h3>ツール</h3>
+            <ul>
+                <li>Slack</li>
+                <li>Microsoft Teams</li>
+                <li>Zoom</li>
+                <li>Asana</li>
+                <li>Github</li>
+            </ul>
+        </div>
+        <div class="certification">
+            <h3>主な所持資格</h3>
+            <ul>
+                <li>基本情報技術者試験</li>
+                <li>Oracle Master Bronze DBA</li>
+                <li>Oracle Master Silver SQL</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h1>Works</h1>
+        <div class="works">
+            <div class="works done">
+                <h3>LINE BOT「リマ・印度くん」</h3>
+                <p>AWS学習のために制作したリマインド用LINE BOTです。<br>
+                API Gateway / AWS Lambda / DynamoDBで構成しています。</p>
+                <a href="https://github.com/arakaki35-beep/line-bot-reminder">Github</a>
+            </div>
+            <div class="works done">
+                <h3>野菜卸値チャート「しんせん島野菜」</h3>
+                <p>沖縄県の野菜の卸値をチャートにしています。<br>
+                vercel/Render/supabaseを使用しています。</p>
+                <a href="https://github.com/arakaki35-beep/fresh-shimayasai">Github</a>
+                <a href="https://fresh-shimayasai.vercel.app/">Webサイトリンク</a>
+            </div>
+            <div class="works done">
+                <h3>ノーコード開発</h3>
+                <p>2023年頃に知人からの依頼で作成したWebサイトです。<br>ノーコードツールの「STUDIO」を使用しています。</p>
+                <a href="https://cleansearth.com/">砂川商店合同会社公式サイト</a>
+                <a href="https://hotel-lecrin.studio.site/">ホテルレクラン公式サイト</a>
+            </div>
+            <div class="works done">
+                <h3>他作品も完成次第公開予定です</h3>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+</body>
+</html>
