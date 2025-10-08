@@ -263,6 +263,7 @@
     <header>
         <h1>Arakaki35's Portfolio</h1>
     </header>
+    <p>2025年10月8日更新</p>
     
     <div class="container">
         <h1>Profile</h1>
@@ -339,14 +340,21 @@
         <div class="works">
             <div class="works done">
                 <h3>LINE BOT「リマ・印度くん」</h3>
-                <p>AWS学習のために制作したリマインド用LINE BOTです。<br>
-                API Gateway / AWS Lambda / DynamoDBで構成しています。</p>
+                <p>2025年8月：AWS学習のために制作したリマインド用LINE BOTです。<br>
+                LINE Messaging APIとAWS API Gatewayで接続。<br>
+                AWS Lambdaでユーザーの発話内容をタスクに変換し、DynamoDBに保存。<br>
+                Amazon EventBridgeで定期的に通知の要否を判定し、API Gateway経由でLINEメッセージを送信しました。<br>
+                当初はAurora RDSとLambda関数の接続に苦戦したものの、DynamoDBへ変更することで解決しました。</p>
                 <a href="https://github.com/arakaki35-beep/line-bot-reminder">Github</a>
             </div>
             <div class="works done">
                 <h3>野菜卸値チャート「しんせん島野菜」</h3>
-                <p>沖縄県の野菜の卸値をチャートにしています。<br>
-                vercel/Render/supabaseを使用しています。</p>
+                <p>2025年9月：沖縄県の野菜の卸値をチャートにしています。<br>
+                フロントエンドはHTML/CSS/JavaScript（Chart.js使用）をvercelでホスティング。<br>
+                バックエンドはNode.js+ExpressをRenderでホスティングし、卸値データの自動取得に成功。<br>
+                データベースはSupabaseをPostgreSQLで動かしています。<br>
+                フルスクラッチでの開発は初めてのため、フロント⇔サーバー⇔DBとの接続で苦戦しましたが、<br>
+                環境変数の見直しやGitHubの手動デプロイ等の対応で解決しました。</p>
                 <a href="https://github.com/arakaki35-beep/fresh-shimayasai">Github</a>
                 <a href="https://fresh-shimayasai.vercel.app/">Webサイトリンク</a>
             </div>
@@ -357,13 +365,18 @@
                 <a href="https://hotel-lecrin.studio.site/">ホテルレクラン公式サイト</a>
             </div>
             <div class="works done">
-                <h3>他作品も完成次第公開予定です</h3>
+                <h3>（制作中）2025年10月：タスク管理アプリ</h3>
+                <p>React + Node.js + postgreSQLでアプリを開発中。<br>
+                現在はReactによるフロントエンド開発まで完了しています。<br>
+                完成次第、こちらで公開予定です。　※Qiitaにて記事作成中</p>
             </div>
         </div>
     </div>
     
     <footer>
-        
+        <h3>CONTACT</h3>
+        <a href="https://github.com/arakaki35-beep">GitHubアカウント</a>
+        <a href="miko.arakaki1989@gmail.com">メールアドレス</a>
     </footer>
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
